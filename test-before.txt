@@ -1,0 +1,178 @@
+"C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe" "-javaagent:C:\Users\Михаил\AppData\Local\JetBrains\IntelliJIdea2026.3\captureAgent\debugger-agent.jar=file:///C:/Users/8FEE~1/AppData/Local/Temp/capture13902378329792282789.props" -ea -Didea.test.cyclic.buffer.size=1048576 "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.2\plugins\java\lib\idea_rt.jar=63183" -Dkotlinx.coroutines.debug.enable.creation.stack.trace=false -Ddebugger.agent.enable.coroutines=true -Dkotlinx.coroutines.debug.enable.flows.stack.trace=true -Dkotlinx.coroutines.debug.enable.mutable.state.flows.stack.trace=true -Ddebugger.async.stack.trace.for.all.threads=true -Ddebugger.agent.enable.log.capture=true -Dfile.encoding=UTF-8 -classpath "C:\Users\Михаил\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.2\junit-platform-launcher-1.10.2.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.2\plugins\java\lib\idea_rt.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.2\plugins\junit\lib\junit5-rt.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.2\plugins\junit\lib\junit-rt.jar;C:\Users\Михаил\Downloads\UniPrint_Student\UniPrint-Student\target\test-classes;C:\Users\Михаил\Downloads\UniPrint_Student\UniPrint-Student\target\classes;C:\Users\Михаил\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\Михаил\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\Михаил\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Михаил\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\Михаил\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Михаил\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\Михаил\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\Михаил\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar" com.intellij.rt.junit.JUnitStarter -ideVersion5 -junit5 ru.uniprint.PrintServiceTest
+Order created
+Price: 45.0
+Order created
+Price: 50.0
+
+org.opentest4j.AssertionFailedError: Общая static-история не должна содержать чужих заявок ==>
+Expected :0
+Actual   :1
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at ru.uniprint.PrintServiceTest.independentInstances(PrintServiceTest.java:141)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 350.0
+Order created
+Price: 5.0
+Order created
+Price: 50.0
+
+org.opentest4j.AssertionFailedError: Заявка должна быть отклонена, но получен успех: OK:50.0 ==>
+Expected :false
+Actual   :true
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.uniprint.PrintServiceTest.assertRejected(PrintServiceTest.java:30)
+	at ru.uniprint.PrintServiceTest.scenario10_unknownCustomer(PrintServiceTest.java:96)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 225.0
+
+org.opentest4j.AssertionFailedError:
+Expected :235.0
+Actual   :225.0
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at ru.uniprint.PrintServiceTest.assertAmount(PrintServiceTest.java:25)
+	at ru.uniprint.PrintServiceTest.scenario04_colorStudentUrgent(PrintServiceTest.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 150.0
+
+org.opentest4j.AssertionFailedError: Заявка должна быть отклонена, но получен успех: OK:150.0 ==>
+Expected :false
+Actual   :true
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.uniprint.PrintServiceTest.assertRejected(PrintServiceTest.java:30)
+	at ru.uniprint.PrintServiceTest.scenario09_unknownType(PrintServiceTest.java:89)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 2505.0
+
+org.opentest4j.AssertionFailedError: Заявка должна быть отклонена, но получен успех: OK:2505.0 ==>
+Expected :false
+Actual   :true
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.uniprint.PrintServiceTest.assertRejected(PrintServiceTest.java:30)
+	at ru.uniprint.PrintServiceTest.scenario08_bwTooManyPages(PrintServiceTest.java:82)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: -50.0
+
+org.opentest4j.AssertionFailedError: Заявка должна быть отклонена, но получен успех: OK:-50.0 ==>
+Expected :false
+Actual   :true
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.uniprint.PrintServiceTest.assertRejected(PrintServiceTest.java:30)
+	at ru.uniprint.PrintServiceTest.scenario07_bwNegativePages(PrintServiceTest.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 350.0
+Order created
+Price: 50.0
+Order created
+Price: 425.0
+
+org.opentest4j.AssertionFailedError:
+Expected :435.0
+Actual   :425.0
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at ru.uniprint.PrintServiceTest.assertAmount(PrintServiceTest.java:25)
+	at ru.uniprint.PrintServiceTest.studentUrgentAndDelivery(PrintServiceTest.java:124)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 0.0
+
+org.opentest4j.AssertionFailedError: Заявка должна быть отклонена, но получен успех: OK:0.0 ==>
+Expected :false
+Actual   :true
+<Click to see difference>
+
+
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.uniprint.PrintServiceTest.assertRejected(PrintServiceTest.java:30)
+	at ru.uniprint.PrintServiceTest.scenario06_bwZeroPages(PrintServiceTest.java:68)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Order created
+Price: 2500.0
+Order created
+Price: 150.0
+
+Process finished with exit code -1
