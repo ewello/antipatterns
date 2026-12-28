@@ -20,31 +20,13 @@ public class PrintService {
             boolean urgent,
             boolean delivery) {
         try {
-            double total = 0;
+            double tariff = type.equals("BW") ? 5 : 15;
 
-            if (type.equals("BW")) {
-                total = pages * 5;
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (urgent) {
-                    total += 100;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            } else {
-                total = pages * 15;
-                if (urgent) {
-                    total += 100;
-                }
-                if (customer.equals("STUDENT")) {
-                    total = total - total * 0.1;
-                }
-                if (delivery) {
-                    total += 200;
-                }
-            }
+            double printCost = pages * tariff;
+            double discount = customer.equals("STUDENT") ? printCost * 0.1 : 0;
+            double total = printCost - discount
+                    + (urgent ? 100 : 0)
+                    + (delivery ? 200 : 0);
 
             repository.save(new PrintOrder(type, pages, customer, urgent, delivery, total));
 
