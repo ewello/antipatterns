@@ -13,32 +13,30 @@ public class PrintService {
         this.repository = repository;
     }
 
-    public String submit(
-            String type,
-            int pages,
-            String customer,
-            boolean urgent,
-            boolean delivery) {
-        if (type == null || (!type.equals("BW") && !type.equals("COLOR"))) {
-            throw new IllegalArgumentException("Недопустимый тип печати: " + type);
-        }
-        if (customer == null || (!customer.equals("STUDENT") && !customer.equals("STAFF"))) {
-            throw new IllegalArgumentException("Недопустимая категория: " + customer);
-        }
+    public String submit(String type, int pages, String customer,
+                         boolean urgent, boolean delivery) {
+        PrintType printType = PrintType.parse(type);
+        CustomerType customerType = CustomerType.parse(customer);
+        validatePages(pages);
+
+        double total = calculateTotal(printType, pages, customerType, urgent, delivery);
+        repository.save(new PrintOrder(printType, pages, customerType, urgent, delivery, total));
+        return "OK:" + total;
+    }
+
+    private void validatePages(int pages) {
         if (pages < 1 || pages > 500) {
             throw new IllegalArgumentException("Количество страниц должно быть от 1 до 500");
         }
+    }
 
-        double tariff = type.equals("BW") ? 5 : 15;
-        double printCost = pages * tariff;
-        double discount = customer.equals("STUDENT") ? printCost * 0.1 : 0;
-        double total = printCost - discount
+    private double calculateTotal(PrintType type, int pages, CustomerType customer,
+                                  boolean urgent, boolean delivery) {
+        double printCost = pages * type.tariff();
+        double discount = printCost * customer.discountRate();
+        return printCost - discount
                 + (urgent ? 100 : 0)
                 + (delivery ? 200 : 0);
-
-        repository.save(new PrintOrder(type, pages, customer, urgent, delivery, total));
-
-        return "OK:" + total;
     }
 
     public List<PrintOrder> getOrders() {

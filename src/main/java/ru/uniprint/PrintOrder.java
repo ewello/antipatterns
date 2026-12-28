@@ -1,9 +1,9 @@
 package ru.uniprint;
 
 public record PrintOrder(
-        String type,
+        PrintType type,
         int pages,
-        String customer,
+        CustomerType customer,
         boolean urgent,
         boolean delivery,
         double total) {

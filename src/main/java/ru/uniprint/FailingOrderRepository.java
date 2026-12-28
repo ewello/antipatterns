@@ -17,3 +17,4 @@ class FailingOrderRepository implements OrderRepository {
     public void clear() {
 
     }
+}
