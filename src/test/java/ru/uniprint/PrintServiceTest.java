@@ -25,12 +25,6 @@ class PrintServiceTest {
         assertEquals(expected, actual, 0.000001);
     }
 
-    // Заявка должна быть отклонена (не OK и не OK:<сумма>)
-    private void assertRejected(String result) {
-        assertFalse(result != null && result.startsWith("OK"),
-                "Заявка должна быть отклонена, но получен успех: " + result);
-    }
-
     @Test
     @DisplayName("1. BW, 10, STAFF -> 50")
     void scenario01_bwStaff() {
@@ -64,46 +58,52 @@ class PrintServiceTest {
     @Test
     @DisplayName("6. BW, 0, STAFF -> отклонение, без сохранения")
     void scenario06_bwZeroPages() {
-        assertRejected(service.submit("BW", 0, "STAFF", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit("BW", 0, "STAFF", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("7. BW, -10, STAFF -> отклонение, без сохранения")
     void scenario07_bwNegativePages() {
-        assertRejected(service.submit("BW", -10, "STAFF", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit("BW", -10, "STAFF", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("8. BW, 501, STAFF -> отклонение, без сохранения")
     void scenario08_bwTooManyPages() {
-        assertRejected(service.submit("BW", 501, "STAFF", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit("BW", 501, "STAFF", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("9. PHOTO, 10, STAFF -> отклонение, без сохранения")
     void scenario09_unknownType() {
-        assertRejected(service.submit("PHOTO", 10, "STAFF", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit("PHOTO", 10, "STAFF", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("10. BW, 10, OTHER -> отклонение, без сохранения")
     void scenario10_unknownCustomer() {
-        assertRejected(service.submit("BW", 10, "OTHER", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit("BW", 10, "OTHER", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("11. null, 10, STAFF -> отклонение, без сохранения")
     void scenario11_nullType() {
-        assertRejected(service.submit(null, 10, "STAFF", false, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.submit(null, 10, "STAFF", false, false));
         assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
-    //Доп проверки
+    // ---------- Дополнительные проверки ----------
 
     @Test
     @DisplayName("Граница: 1 страница BW STAFF -> 5")
