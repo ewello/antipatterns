@@ -152,4 +152,16 @@ class PrintServiceTest {
                 () -> failing.submit("BW", 10, "STAFF", false, false),
                 "Сбой сохранения должен приводить к ошибке, а не к успеху");
     }
+
+    @Test
+    @DisplayName("BW, 100, LECTOR, urgent+delivery -> 500*0.85 + 100 + 200 = 725")
+    void lectorUrgentAndDelivery() {
+        assertAmount(725.0, service.submit("BW", 100, "LECTOR", true, true));
+    }
+
+    @Test
+    @DisplayName("COLOR, 10, LECTOR, urgent -> 300*0.85 + 100 = 355")
+    void lectorUrgent() {
+        assertAmount(355.0, service.submit("COLOR", 20, "LECTOR", true, false));
+    }
 }
