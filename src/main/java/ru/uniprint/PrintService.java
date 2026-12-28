@@ -1,10 +1,17 @@
 package ru.uniprint;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class PrintService {
-    public static List<String> history = new ArrayList<>();
+    private final OrderRepository repository;
+
+    public PrintService() {
+        this(new InMemoryOrderRepository());
+    }
+
+    public PrintService(OrderRepository repository) {
+        this.repository = repository;
+    }
 
     public String submit(
             String type,
@@ -39,9 +46,7 @@ public class PrintService {
                 }
             }
 
-            String order = type + ";" + pages
-                    + ";" + customer + ";" + total;
-            history.add(order);
+            repository.save(new PrintOrder(type, pages, customer, urgent, delivery, total));
 
             System.out.println("Order created");
             System.out.println("Price: " + total);
@@ -52,13 +57,17 @@ public class PrintService {
         }
     }
 
+    public List<PrintOrder> getOrders() {
+        return repository.findAll();
+    }
+
     public void printReport() {
-        for (String order : history) {
+        for (PrintOrder order : repository.findAll()) {
             System.out.println(order);
         }
     }
 
     public void clearHistory() {
-        history.clear();
+        repository.clear();
     }
 }

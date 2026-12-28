@@ -25,12 +25,11 @@ class PrintServiceTest {
         assertEquals(expected, actual, 0.000001);
     }
 
-    // Заявка должна быть отклонена (не OK)
+    // Заявка должна быть отклонена (не OK и не OK:<сумма>)
     private void assertRejected(String result) {
-        assertFalse(result != null && result.startsWith("OK:"),
+        assertFalse(result != null && result.startsWith("OK"),
                 "Заявка должна быть отклонена, но получен успех: " + result);
     }
-
 
     @Test
     @DisplayName("1. BW, 10, STAFF -> 50")
@@ -66,45 +65,45 @@ class PrintServiceTest {
     @DisplayName("6. BW, 0, STAFF -> отклонение, без сохранения")
     void scenario06_bwZeroPages() {
         assertRejected(service.submit("BW", 0, "STAFF", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("7. BW, -10, STAFF -> отклонение, без сохранения")
     void scenario07_bwNegativePages() {
         assertRejected(service.submit("BW", -10, "STAFF", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("8. BW, 501, STAFF -> отклонение, без сохранения")
     void scenario08_bwTooManyPages() {
         assertRejected(service.submit("BW", 501, "STAFF", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("9. PHOTO, 10, STAFF -> отклонение, без сохранения")
     void scenario09_unknownType() {
         assertRejected(service.submit("PHOTO", 10, "STAFF", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("10. BW, 10, OTHER -> отклонение, без сохранения")
     void scenario10_unknownCustomer() {
         assertRejected(service.submit("BW", 10, "OTHER", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
     @Test
     @DisplayName("11. null, 10, STAFF -> отклонение, без сохранения")
     void scenario11_nullType() {
         assertRejected(service.submit(null, 10, "STAFF", false, false));
-        assertEquals(0, PrintService.history.size(), "Заявка не должна сохраняться");
+        assertEquals(0, service.getOrders().size(), "Заявка не должна сохраняться");
     }
 
-    // ---------- Дополнительные проверки ----------
+    //Доп проверки
 
     @Test
     @DisplayName("Граница: 1 страница BW STAFF -> 5")
@@ -138,6 +137,19 @@ class PrintServiceTest {
         first.clearHistory();
         first.submit("BW", 10, "STAFF", false, false);
 
-        assertEquals(0, PrintService.history.size(), "Общая static-история не должна содержать чужих заявок");
+        assertEquals(0, second.getOrders().size(),
+                "История независимого экземпляра должна быть пустой");
+        assertEquals(1, first.getOrders().size(),
+                "Заявка должна сохраниться в своём сервисе");
+    }
+
+    @Test
+    @DisplayName("17. Сбой сохранения не должен сообщаться как успех")
+    void saveFailureIsNotReportedAsSuccess() {
+        PrintService failing = new PrintService(new FailingOrderRepository());
+
+        assertThrows(RuntimeException.class,
+                () -> failing.submit("BW", 10, "STAFF", false, false),
+                "Сбой сохранения должен приводить к ошибке, а не к успеху");
     }
 }
